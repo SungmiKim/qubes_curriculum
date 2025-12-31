@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>1차시 | 코딩과 HTML 시작하기</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <style>
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Pretendard, sans-serif;
+        background: #f4f6f8;
+        color: #1e293b;
+        line-height: 1.7;
+      }
+      .wrap {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 32px 20px 80px;
+      }
+      header {
+        background: #0f172a;
+        color: #fff;
+        padding: 36px;
+        border-radius: 16px;
+        margin-bottom: 32px;
+      }
+      header h1 {
+        margin: 0 0 10px;
+        font-size: 30px;
+      }
+      header p {
+        margin: 0;
+        opacity: 0.85;
+        font-size: 15px;
+      }
+
+      section {
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 30px;
+        margin-bottom: 28px;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06);
+      }
+
+      h2 {
+        margin-top: 0;
+        font-size: 22px;
+        border-left: 6px solid #3b82f6;
+        padding-left: 14px;
+      }
+
+      h3 {
+        font-size: 17px;
+        margin: 20px 0 10px;
+      }
+
+      ul {
+        padding-left: 22px;
+        margin: 10px 0 0;
+      }
+
+      li {
+        margin: 6px 0;
+      }
+
+      pre.code {
+        background: #020617;
+        color: #e5e7eb;
+        padding: 20px;
+        border-radius: 12px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 14px;
+        margin: 14px 0 0;
+        overflow-x: auto;
+        white-space: pre;
+        tab-size: 2;
+      }
+
+      .note {
+        background: #f1f5f9;
+        border-left: 5px solid #64748b;
+        padding: 16px 18px;
+        border-radius: 12px;
+        font-size: 14px;
+        margin-top: 16px;
+      }
+
+      .task {
+        background: #eff6ff;
+        border-left: 6px solid #3b82f6;
+        padding: 22px;
+        border-radius: 14px;
+        margin-top: 24px;
+      }
+      .imgs {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+      }
+      .imgs > img {
+        border: 2px solid #eff6ff;
+        width: fit-content;
+        max-width: 100%;
+      }
+      /* 이미지 라이트박스 */
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.85);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+      }
+
+      .lightbox img {
+        max-width: 90%;
+        max-height: 90%;
+        border-radius: 8px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        background: #fff;
+        padding: 8px;
+      }
+
+      .lightbox.active {
+        display: flex;
+      }
+
+      .imgs img {
+        cursor: pointer;
+        transition: transform 0.2s;
+      }
+
+      .imgs img:hover {
+        transform: scale(1.02);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>1차시 · 코딩과 HTML 시작하기</h1>
+        <p>코딩이 무엇인지 이해하고, HTML을 사용하여 첫 웹페이지를 직접 만들어봅니다.</p>
+      </header>
+
+      <section>
+        <h2>오늘 수업 목표</h2>
+        <ul>
+          <li>코딩과 프로그래밍 언어의 개념을 이해합니다.</li>
+          <li>HTML이 무엇이며 어디에 사용되는지 설명할 수 있습니다.</li>
+          <li>HTML 파일을 직접 만들고 기본 구조를 이해합니다.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>코딩이란 무엇인가</h2>
+        <ul>
+          <li>코딩은 <strong>컴퓨터에게 일을 시키기 위한 방법</strong>입니다.</li>
+          <li>사람의 말을 컴퓨터가 이해할 수 있는 언어로 바꾸는 과정입니다.</li>
+          <li>명령을 정확하게 작성해야 컴퓨터가 그대로 실행합니다.</li>
+        </ul>
+
+        <div class="note">코딩은 컴퓨터에게 전달하는 설명서라고 볼 수 있습니다.</div>
+      </section>
+
+      <section>
+        <h2>다양한 프로그래밍 언어</h2>
+        <ul>
+          <li>Python: 데이터 분석과 인공지능 분야에서 사용됩니다.</li>
+          <li>JavaScript: 웹 페이지의 동작을 담당합니다.</li>
+          <li>HTML / CSS: 웹 페이지의 구조와 디자인을 담당합니다.</li>
+          <li>Java, C: 프로그램, 앱, 시스템 개발에 사용됩니다.</li>
+        </ul>
+
+        <div class="note">이 수업에서는 <strong>HTML, CSS, JavaScript</strong>를 중심으로 학습합니다.</div>
+      </section>
+
+      <section>
+        <h2>HTML이란 무엇인가</h2>
+        <ul>
+          <li>HTML은 웹페이지를 만들기 위한 언어입니다.</li>
+          <li>웹페이지의 <strong>구조와 의미</strong>를 담당합니다.</li>
+          <li>제목, 문단, 강조와 같은 역할을 구분해 줍니다.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>웹 브라우저와 에디터</h2>
+
+        <h3>웹 브라우저</h3>
+        <ul>
+          <li>Chrome, Edge, Safari와 같은 프로그램입니다.</li>
+          <li>HTML 파일을 읽어서 화면에 보여줍니다.</li>
+        </ul>
+
+        <h3>에디터</h3>
+        <ul>
+          <li>코드를 작성하는 프로그램입니다.</li>
+          <li>처음에는 메모장도 충분히 사용할 수 있습니다.</li>
+          <li>수업에서는 VS code를 설치하고 사용합니다.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>메모장으로 HTML 만들기</h2>
+
+        <pre class="code">
+&lt;!doctype html&gt;
+&lt;html&gt;
+  &lt;body&gt;
+    Hello HTML
+  &lt;/body&gt;
+&lt;/html&gt;</pre
+        >
+
+        <div class="note">파일 이름은 반드시 <strong>.html</strong> 확장자로 저장해야 합니다.</div>
+      </section>
+
+      <section>
+        <h2>태그란 무엇인가</h2>
+        <ul>
+          <li>태그는 HTML을 구성하는 기본 단위입니다.</li>
+          <li>대부분 열고 닫는 구조를 가집니다.</li>
+        </ul>
+
+        <pre class="code">
+&lt;strong&gt;강조된 글자&lt;/strong&gt;
+&lt;u&gt;밑줄이 있는 글자&lt;/u&gt;</pre
+        >
+      </section>
+
+      <section>
+        <h2>페이지 소스 보기 / 개발자 도구</h2>
+        <ul>
+          <li>페이지에서 우클릭 후 ‘페이지 소스 보기’를 선택합니다.</li>
+          <li>F12 키를 눌러 개발자 도구를 열 수 있습니다.</li>
+          <li>웹페이지가 HTML로 만들어졌다는 것을 확인할 수 있습니다.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>VS Code 설치</h2>
+        <ul>
+          <li>전문적인 코드 편집기입니다.</li>
+          <li>자동 완성과 색상 표시 기능을 제공합니다.</li>
+          <li>앞으로 계속 사용할 에디터 도구입니다.</li>
+        </ul>
+        <div class="imgs">
+          <img src="./imgs/vscode1.png" alt="" />
+          <img src="./imgs/vscode2.png" alt="" />
+          <img src="./imgs/vscode3.png" alt="" />
+          <img src="./imgs/vscode4.png" alt="" />
+          <img src="./imgs/vscode5.png" alt="" />
+          <img src="./imgs/vscode6.png" alt="" />
+          <img src="./imgs/vscode7.png" alt="" />
+          <img src="./imgs/vscode8.png" alt="" />
+          <img src="./imgs/vscode9.png" alt="" />
+          <img src="./imgs/vscode10.png" alt="" />
+        </div>
+      </section>
+
+      <section>
+        <h2>내 프로젝트 폴더 만들기</h2>
+        <ul>
+          <li>프로젝트 전용 폴더를 생성합니다.</li>
+          <li>index.html 파일을 만듭니다.</li>
+          <li>모든 파일은 이 폴더 안에서 관리합니다.</li>
+        </ul>
+        <div class="imgs">
+          <img src="./imgs/vscode11.png" alt="" />
+        </div>
+      </section>
+
+      <section>
+        <h2>HTML 문서 구조</h2>
+
+        <pre class="code">
+&lt;!doctype html&gt;
+&lt;html lang="ko"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;My Page&lt;/title&gt;
+  &lt;/head&gt;
+
+  &lt;body&gt;
+
+  &lt;/body&gt;
+&lt;/html&gt;</pre
+        >
+        <ul>
+          <li>
+            <strong>&lt;!DOCTYPE html&gt;</strong>
+            : 이 문서가 HTML5 문서임을 브라우저에 알려주는 선언문입니다.
+          </li>
+          <li>
+            <strong>&lt;html&gt;</strong>
+            : HTML 문서 전체를 감싸는 가장 바깥 태그입니다.
+          </li>
+          <li>
+            <strong>&lt;head&gt;</strong>
+            : 문서의 설정 정보를 담는 영역으로, 화면에는 직접 보이지 않습니다.
+          </li>
+          <li>
+            <strong>&lt;body&gt;</strong>
+            : 브라우저 화면에 실제로 표시되는 내용을 작성하는 영역입니다.
+          </li>
+        </ul>
+
+        <div class="note">HTML 문서는 항상 일정한 구조를 가지며, 이 구조를 지켜야 브라우저가 올바르게 해석할 수 있습니다.</div>
+      </section>
+
+      <section>
+        <h2>제목과 문단 태그</h2>
+
+        <pre class="code">
+&lt;h1&gt;가장 큰 제목&lt;/h1&gt;
+&lt;h2&gt;중간 제목&lt;/h2&gt;
+&lt;h3&gt;작은 제목&lt;/h3&gt;
+
+&lt;p&gt;
+  하나의 문단을 나타내는 내용입니다.
+&lt;/p&gt;
+
+&lt;p&gt;
+  &lt;strong&gt;중요한 단어&lt;/strong&gt;와
+  &lt;u&gt;강조하고 싶은 표현&lt;/u&gt;을 함께 사용할 수 있습니다.
+&lt;/p&gt;
+
+&lt;br&gt;</pre
+        >
+
+        <ul>
+          <li>
+            <strong>&lt;h1&gt; ~ &lt;h6&gt;</strong><br />
+            h는 <strong>Heading</strong>의 약자로, 제목을 의미합니다.<br />
+            숫자가 작을수록 더 중요한 제목이며, 숫자가 커질수록 하위 제목을 의미합니다.
+            <br /><br />
+            <strong>웹표준 규칙</strong>에 따라 <strong>&lt;h1&gt; 태그는 한 HTML 문서에 하나만 사용하는 것이 권장</strong>됩니다.<br />
+            이는 문서의 가장 중요한 주제를 나타내기 때문입니다.
+          </li>
+
+          <li>
+            <strong>&lt;p&gt;</strong><br />
+            p는 <strong>Paragraph</strong>의 약자로, 문단을 의미합니다.<br />
+            하나의 생각이나 내용을 묶어 표현할 때 사용합니다.
+          </li>
+
+          <li>
+            <strong>&lt;strong&gt;</strong><br />
+            strong은 <strong>Strong</strong>이라는 영어 단어에서 왔으며, 단순한 글씨 꾸미기가 아니라 <strong>중요한 의미를 강조</strong>할 때 사용합니다.
+          </li>
+
+          <li>
+            <strong>&lt;u&gt;</strong><br />
+            u는 <strong>Underline</strong>의 약자로, 글자 아래에 선을 그어 시각적으로 강조할 때 사용합니다.
+          </li>
+
+          <li>
+            <strong>&lt;br&gt;</strong><br />
+            br은 <strong>Break</strong>의 약자로, 줄을 나눈다는 의미입니다.<br />
+            줄바꿈을 할 때 사용하며, 닫는 태그가 없습니다.
+          </li>
+        </ul>
+
+        <div class="note">
+          HTML 태그는 단순히 모양을 바꾸는 도구가 아니라,<br />
+          문서의 <strong>의미와 구조를 컴퓨터와 브라우저에게 전달</strong>하기 위한 약속입니다.
+        </div>
+      </section>
+
+      <section>
+        <h2>Live Server 확장 프로그램</h2>
+        <ul>
+          <li>파일을 저장하면 자동으로 새로고침됩니다.</li>
+          <li>실시간으로 결과를 확인할 수 있습니다.</li>
+          <li>실습 효율을 높여줍니다.</li>
+        </ul>
+        <div class="imgs">
+          <img src="./imgs/vscode12.png" alt="" />
+        </div>
+      </section>
+
+      <section>
+        <h2>왜 HTML 태그를 의미에 맞게 사용해야 할까요?</h2>
+        <ul>
+          <li>사람이 읽기 쉬운 구조를 만들 수 있습니다.</li>
+          <li>검색 엔진이 내용을 더 잘 이해할 수 있습니다.</li>
+          <li>유지보수와 확장에 유리합니다.</li>
+        </ul>
+
+        <div class="note">HTML은 <strong>보이는 모양보다 의미가 더 중요</strong>합니다.</div>
+      </section>
+
+      <section class="task">
+        <h2>실습 과제</h2>
+        <ul>
+          <li>index.html 파일을 생성합니다.</li>
+          <li>h1 태그로 이름을 작성합니다.</li>
+          <li>p 태그로 간단한 소개 문장을 작성합니다.</li>
+          <li>strong, u 태그를 사용해 봅니다.</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="lightbox" id="lightbox">
+      <img src="" alt="확대 이미지" />
+    </div>
+
+    <script>
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = lightbox.querySelector('img');
+      const images = document.querySelectorAll('.imgs img');
+
+      images.forEach((img) => {
+        img.addEventListener('click', () => {
+          lightboxImg.src = img.src;
+          lightbox.classList.add('active');
+        });
+      });
+
+      lightbox.addEventListener('click', () => {
+        lightbox.classList.remove('active');
+      });
+    </script>
+  </body>
+</html>

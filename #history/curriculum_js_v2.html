@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>초등 겨울방학 코딩 특강 커리큘럼 (8주/16차시)</title>
+    <style>
+      :root {
+        --bg: #0b1220;
+        --card: #121a2b;
+        --card2: #0f172a;
+        --text: #e6e9f2;
+        --muted: #a7b0c0;
+        --line: rgba(255, 255, 255, 0.1);
+        --accent: #7dd3fc;
+        --accent2: #a78bfa;
+        --ok: #34d399;
+        --warn: #fbbf24;
+        --danger: #fb7185;
+        --radius: 16px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, 'Pretendard', Arial, sans-serif;
+        background: radial-gradient(1200px 800px at 20% 0%, rgba(125, 211, 252, 0.18), transparent 60%), radial-gradient(900px 600px at 90% 10%, rgba(167, 139, 250, 0.16), transparent 55%), var(--bg);
+        color: var(--text);
+        line-height: 1.55;
+      }
+      .wrap {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 32px 16px 60px;
+      }
+      header {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 22px 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 22px;
+        letter-spacing: -0.2px;
+      }
+      .sub {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+      }
+      .chip {
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.04);
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+        margin-top: 18px;
+      }
+      @media (min-width: 900px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      details {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: rgba(255, 255, 255, 0.03);
+        overflow: hidden;
+      }
+      details[open] {
+        background: rgba(255, 255, 255, 0.05);
+      }
+      summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 16px 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        user-select: none;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      .wk {
+        width: 54px;
+        height: 54px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        background: linear-gradient(135deg, rgba(125, 211, 252, 0.25), rgba(167, 139, 250, 0.18));
+        border: 1px solid var(--line);
+      }
+      .title {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+      }
+      .title strong {
+        font-size: 16px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .title span {
+        font-size: 13px;
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .arrow {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.04);
+        display: grid;
+        place-items: center;
+        flex: 0 0 auto;
+        transition: transform 0.2s ease;
+      }
+      details[open] .arrow {
+        transform: rotate(180deg);
+      }
+      .content {
+        border-top: 1px solid var(--line);
+        padding: 16px 16px 18px;
+        background: rgba(15, 23, 42, 0.35);
+      }
+
+      .session {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 14px;
+        background: rgba(255, 255, 255, 0.03);
+        margin-bottom: 12px;
+      }
+      .session:last-child {
+        margin-bottom: 0;
+      }
+      .session h3 {
+        margin: 0 0 10px;
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .badge {
+        font-size: 12px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        color: var(--muted);
+        background: rgba(255, 255, 255, 0.03);
+      }
+      .cols {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      @media (min-width: 760px) {
+        .cols {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      ul {
+        margin: 8px 0 0 18px;
+        color: var(--text);
+      }
+      li {
+        margin: 4px 0;
+      }
+      .muted {
+        color: var(--muted);
+        font-size: 13px;
+        margin: 0;
+      }
+      .callout {
+        margin-top: 14px;
+        border: 1px dashed rgba(125, 211, 252, 0.35);
+        background: rgba(125, 211, 252, 0.08);
+        padding: 12px 14px;
+        border-radius: 14px;
+        color: var(--text);
+        font-size: 13px;
+      }
+      .mini {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .tag {
+        font-size: 12px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--muted);
+      }
+      footer {
+        margin-top: 18px;
+        color: var(--muted);
+        font-size: 12px;
+        text-align: center;
+      }
+      .btnbar {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 14px;
+      }
+      button {
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--text);
+        padding: 10px 12px;
+        border-radius: 12px;
+        cursor: pointer;
+        font-size: 13px;
+      }
+      button:hover {
+        background: rgba(255, 255, 255, 0.06);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>❄️ 초등학생 겨울방학 코딩 특강 커리큘럼</h1>
+        <p class="sub">8주 · 주 2회 · 회당 1시간 · 총 16차시 (HTML · CSS · JavaScript)</p>
+        <div class="chips">
+          <span class="chip">실습 중심</span>
+          <span class="chip">게임/프로젝트형</span>
+          <span class="chip">결과물이 바로 보이는 수업</span>
+          <span class="chip">복붙 → 수정 → 응용 흐름</span>
+        </div>
+
+        <div class="btnbar">
+          <button type="button" id="openAll">모두 펼치기</button>
+          <button type="button" id="closeAll">모두 접기</button>
+        </div>
+      </header>
+
+      <main class="grid" id="curriculum">
+        <!-- Week 1 -->
+        <details>
+          <summary>
+            <div class="wk">1주</div>
+            <div class="title">
+              <strong>HTML 첫걸음: 웹페이지 뼈대 만들기</strong>
+              <span>1~2차시 · HTML 기본 구조/텍스트/이미지</span>
+            </div>
+            <div class="arrow">▾</div>
+          </summary>
+          <div class="content">
+            <div class="session">
+              <h3>1차시 <span class="badge">HTML</span></h3>
+              <div class="cols">
+                <div>
+                  <p class="muted">배울 내용</p>
+                  <ul>
+                    <li>웹페이지는 무엇인가? (브라우저/파일/주소 개념 간단히)</li>
+                    <li>HTML 문서 기본 구조: <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;body&gt;</code></li>
+                    <li>제목/문단 태그: <code>&lt;h1&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;br&gt;</code></li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="muted">실습/미션</p>
+                  <ul>
+                    <li>내 이름이 크게 보이는 “첫 웹페이지” 만들기</li>
+                    <li>문단에 “내가 좋아하는 것” 3개 적기</li>
+                    <li>저장 → 새로고침으로 변화 확인하기</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="mini">
+                <span class="tag">결과물: 첫 웹페이지</span>
+                <span class="tag">핵심: 구조 이해</span>
+              </div>
+            </div>
+
+            <div class="session">
+              <h3>2차시 <span class="badge">HTML</span></h3>
+              <div class="cols">
+                <div>
+                  <p class="muted">배울 내용</p>
+                  <ul>
+                    <li>이미지 넣기: <code>&lt;img src="" alt=""&gt;</code></li>
+                    <li>링크 걸기: <code>&lt;a href=""&gt;</code></li>
+                    <li>파일/폴더 이름 규칙(영문/띄어쓰기 X) 기초</li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="muted">실습/미션</p>
+                  <ul>
+                    <li>좋아하는 캐릭터/사진 넣기</li>
+                    <li>“내가 좋아하는 영상/사이트” 링크 연결하기</li>
+                    <li>자기소개 페이지 1차 완성</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="mini">
+                <span class="tag">결과물: 자기소개 페이지 v1</span>
+                <span class="tag">핵심: 이미지/링크</span>
+              </div>
+            </div>
+
+            <div class="callout">✅ 1주차 목표: “내가 만든 페이지가 인터넷처럼 보인다!” 경험 만들기</div>
+          </div>
+        </details>
+
+        <!-- Week 2 -->
+        <details>
+          <summary>
+            <div class="wk">2주</div>
+            <div class="title">
+              <strong>HTML 확장: 목록·구역 나누기</strong>
+              <span>3~4차시 · 리스트/구역(div)/페이지 정리</span>
+            </div>
+            <div class="arrow">▾</div>
+          </summary>
+          <div class="content">
+            <div class="session">
+              <h3>3차시 <span class="badge">HTML</span></h3>
+              <div class="cols">
+                <div>
+                  <p class="muted">배울 내용</p>
+                  <ul>
+                    <li>목록 만들기: <code>&lt;ul&gt;</code>, <code>&lt;li&gt;</code></li>
+                    <li>구역 나누기: <code>&lt;div&gt;</code> (박스의 시작)</li>
+                    <li>의미 있는 구조 만들기(제목-내용-목록)</li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="muted">실습/미션</p>
+                  <ul>
+                    <li>“내 취미 TOP5” 목록 만들기</li>
+                    <li>소개/취미/좋아하는 것 영역을 div로 나누기</li>
+                    <li>페이지를 더 보기 좋게 정리하기</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="mini">
+                <span class="tag">결과물: 소개 페이지 구조화</span>
+                <span class="tag">핵심: div/리스트</span>
+              </div>
+            </div>
+
+            <div class="session">
+              <h3>4차시 <span class="badge">HTML</span></h3>
+              <div class="cols">
+                <div>
+                  <p class="muted">배울 내용</p>
+                  <ul>
+                    <li>페이지 제목(탭 제목) 바꾸기: <code>&lt;title&gt;</code></li>
+                    <li>간단한 “퀴즈 페이지” 구조(문제/보기/정답 영역)</li>
+                    <li>접근성 기초: 이미지에 <code>alt</code> 넣기</li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="muted">실습/미션</p>
+                  <ul>
+                    <li>“나에 대한 퀴즈 3문제” 페이지 만들기(HTML만)</li>
+                    <li>문제 영역/보기 영역을 구역으로 나누기</li>
+                    <li>2주차까지 만든 페이지 파일 정리(폴더 구조)</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="mini">
+                <span class="tag">결과물: 미니 퀴즈 페이지(기획)</span>
+                <span class="tag">핵심: 정리/구조</span>
+              </div>
+            </div>
+
+            <div class="callout">✅ 2주차 목표: “내용을 예쁘게 정리하는 힘(구조)” 만들기</div>
+          </div>
+        </details>
+
+        <!-- Week 3 -->
+        <details>
+          <summary>
+            <div class="wk">3주</div>
+            <div class="title">
+              <strong>CSS 시작: 글자와 색으로 꾸미기</strong>
+              <span>5~6차시 · 선택자/class · 색/글꼴/배경</span>
+            </div>
+            <div class="arrow">▾</div>
+          </summary>
+          <div class="content">
+            <div class="session">
+              <h3>5차시 <span class="badge">CSS</span></h3>
+              <div class="cols">
+                <div>
+                  <p class="muted">배울 내용</p>
+                  <ul>
+                    <li>CSS는 무엇인가? (HTML=뼈대 / CSS=옷)</li>
+                    <li>CSS 연결: <code>&lt;style&gt;</code>로 시작</li>
+                    <li>기본 스타일: <code>color</code>, <code>font-size</code>, <code>text-align</code></li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="muted">실습/미션</p>
+                  <ul>
+                    <li>제목/문단 색 바꾸기</li>
+                    <li>중앙 정렬로 “포스터처럼” 만들기</li>
+                    <li>내 페이지에 어울리는 색 2개 정해서 적용</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="mini">
+                <span class="tag">결과물: 소개 페이지 v2(색/글자)</span>
+                <span class="tag">핵심: 기본 속성</span>
+              </div>
+            </div>
+
+            <div class="session">
+              <h3>6차시 <span class="badge">CSS</span></h3>
+              <div class="cols">
+                <div>
+                  <p class="muted">배울 내용</p>
+                  <ul>
+                    <li><code>class</code>로 원하는 곳만 꾸미기</li>
+                    <li>배경/테두리: <code>background</code>, <code>border</code>, <code>border-radius</code></li>
+                    <li>간단한 “카드” 느낌 만들기</li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="muted">실습/미션</p>
+                  <ul>
+                    <li>취미 영역을 카드 형태로 만들기</li>
+                    <li>이미지에 둥근 모서리 적용</li>
+                    <li>퀴즈 페이지에 카드 디자인 적용</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="mini">
+                <span class="tag">결과물: 카드형 디자인 맛보기</span>
+                <span class="tag">핵심: class/테두리</span>
+              </div>
+            </div>
+
+            <div class="callout">✅ 3주차 목표: “내 페이지를 꾸밀 수 있다!” 시각적 성취 강화</div>
+          </div>
+        </details>
+
+        <!-- Week 4 -->
+        <details>
+          <summary>
+            <div class="wk">4주</div>
+            <div class="title">
+              <strong>CSS 레이아웃: 박스 모델 & 버튼 효과</strong>
+              <span>7~8차시 · margin/padding · hover · 정렬</span>
+            </div>
+            <div class="arrow">▾</div>
+          </summary>
+          <div class="content">
+            <div class="session">
+              <h3>7차시 <span class="badge">CSS</span></h3>
+              <div class="cols">
+                <div>
+                  <p class="muted">배울 내용</p>
+                  <ul>
+                    <li>박스 모델: <code>margin</code> / <code>padding</code> 차이</li>
+                    <li>넓이/높이: <code>width</code>, <code>max-width</code></li>
+                    <li>가운데 정렬(초급): <code>margin: 0 auto</code></li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="muted">실습/미션</p>
+                  <ul>
+                    <li>카드 간격을 예쁘게 만들기</li>
+                    <li>페이지를 가운데로 모아 “웹사이트 느낌” 내기</li>
+                    <li>퀴즈 페이지 레이아웃 정리</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="mini">
+                <span class="tag">결과물: 정돈된 레이아웃</span>
+                <span class="tag">핵심: margin/padding</span>
+              </div>
+            </div>
+
+            <div class="session">
+              <h3>8차시 <span class="badge">CSS</span></h3>
+              <div class="cols">
+                <div>
+                  <p class="muted">배울 내용</p>
+                  <ul>
+                    <li>버튼 디자인: <code>padding</code>, <code>border</code>, <code>border-radius</code></li>
+                    <li>마우스 올리면 반응: <code>:hover</code></li>
+                    <li>전환 효과: <code>transition</code> (부드럽게)</li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="muted">실습/미션</p>
+                  <ul>
+                    <li>“정답 확인” 버튼 스타일 만들기</li>
+                    <li>hover 시 색/크기/그림자 변화 주기</li>
+                    <li>다음 주 JS를 위한 버튼 준비</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="mini">
+                <span class="tag">결과물: 버튼 UI 완성</span>
+                <span class="tag">핵심: hover/transition</span>
+              </div>
+            </div>
+
+            <div class="callout">✅ 4주차 목표: “웹사이트처럼 정돈된 화면” 만들기</div>
+          </div>
+        </details>
+
+        <!-- Week 5 -->
+        <details>
+          <summary>
+            <div class="wk">5주</div>
+            <div class="title">
+              <strong>JavaScript 시작: 클릭하면 바뀌는 웹</strong>
+              <span>9~10차시 · 변수/DOM · 클릭 이벤트</span>
+            </div>
+            <div class="arrow">▾</div>
+          </summary>
+          <div class="content">
+            <div class="session">
+              <h3>9차시 <span class="badge">JS</span></h3>
+              <div class="cols">
+                <div>
+                  <p class="muted">배울 내용</p>
+                  <ul>
+                    <li>JS는 무엇인가? (웹의 “뇌”)</li>
+                    <li>기본 출력: <code>alert()</code>, <code>console.log()</code></li>
+                    <li>변수: <code>let</code> (상자에 값 넣기)</li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="muted">실습/미션</p>
+                  <ul>
+                    <li>버튼 클릭 시 알림창 띄우기</li>
+                    <li>내 이름/점수를 변수에 저장해 보기</li>
+                    <li>콘솔로 값 확인하기</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="mini">
+                <span class="tag">결과물: 버튼→알림</span>
+                <span class="tag">핵심: 변수/콘솔</span>
+              </div>
+            </div>
+
+            <div class="session">
+              <h3>10차시 <span class="badge">JS</span></h3>
+              <div class="cols">
+                <div>
+                  <p class="muted">배울 내용</p>
+                  <ul>
+                    <li>DOM 선택: <code>document.querySelector()</code></li>
+                    <li>내용 바꾸기: <code>textContent</code>, <code>innerHTML</code>(주의 포함)</li>
+                    <li>이벤트: <code>addEventListener('click', ...)</code></li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="muted">실습/미션</p>
+                  <ul>
+                    <li>클릭하면 문구가 “안녕!” → “반가워!”로 바뀌기</li>
+                    <li>이미지 바꾸기(두 장 번갈아)</li>
+                    <li>퀴즈 페이지에 “정답 확인” 버튼 연결 준비</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="mini">
+                <span class="tag">결과물: 클릭 반응 페이지</span>
+                <span class="tag">핵심: DOM/이벤트</span>
+              </div>
+            </div>
+
+            <div class="callout">✅ 5주차 목표: “내 클릭에 웹이 반응한다!” 경험 만들기</div>
+          </div>
+        </details>
+
+        <!-- Week 6 -->
+        <details>
+          <summary>
+            <div class="wk">6주</div>
+            <div class="title">
+              <strong>JavaScript 로직: 조건문 & 랜덤</strong>
+              <span>11~12차시 · if/점수 · Math.random</span>
+            </div>
+            <div class="arrow">▾</div>
+          </summary>
+          <div class="content">
+            <div class="session">
+              <h3>11차시 <span class="badge">JS</span></h3>
+              <div class="cols">
+                <div>
+                  <p class="muted">배울 내용</p>
+                  <ul>
+                    <li>조건문 <code>if</code>: 맞으면/틀리면</li>
+                    <li>비교 연산: <code>===</code>, <code>&gt;</code>, <code>&lt;</code></li>
+                    <li>점수 올리기: <code>score = score + 1</code></li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="muted">실습/미션</p>
+                  <ul>
+                    <li>퀴즈 1문제 정답/오답 메시지 띄우기</li>
+                    <li>정답이면 점수 +1</li>
+                    <li>점수 화면에 표시하기</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="mini">
+                <span class="tag">결과물: 퀴즈 정답 판정</span>
+                <span class="tag">핵심: if/점수</span>
+              </div>
+            </div>
+
+            <div class="session">
+              <h3>12차시 <span class="badge">JS</span></h3>
+              <div class="cols">
+                <div>
+                  <p class="muted">배울 내용</p>
+                  <ul>
+                    <li>랜덤: <code>Math.random()</code>과 <code>Math.floor()</code></li>
+                    <li>랜덤 숫자 범위 만들기(1~6 주사위)</li>
+                    <li>간단한 상태 관리(현재 값/이전 값)</li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="muted">실습/미션</p>
+                  <ul>
+                    <li>“주사위 굴리기” 버튼 만들기</li>
+                    <li>숫자에 따라 이미지/문구 바꾸기</li>
+                    <li>다음 주 “미니 게임” 준비</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="mini">
+                <span class="tag">결과물: 주사위 미니 기능</span>
+                <span class="tag">핵심: 랜덤/상태</span>
+              </div>
+            </div>
+
+            <div class="callout">✅ 6주차 목표: “규칙(조건) + 랜덤”으로 게임의 핵심 재료 익히기</div>
+          </div>
+        </details>
+
+        <!-- Week 7 -->
+        <details>
+          <summary>
+            <div class="wk">7주</div>
+            <div class="title">
+              <strong>미니 게임 제작: 규칙을 게임으로</strong>
+              <span>13~14차시 · 숫자 맞추기/클릭 게임</span>
+            </div>
+            <div class="arrow">▾</div>
+          </summary>
+          <div class="content">
+            <div class="session">
+              <h3>13차시 <span class="badge">GAME</span></h3>
+              <div class="cols">
+                <div>
+                  <p class="muted">배울 내용</p>
+                  <ul>
+                    <li>게임 흐름: 시작 → 입력 → 판정 → 결과</li>
+                    <li>사용자 입력: <code>prompt()</code> 또는 간단한 입력창</li>
+                    <li>시도 횟수/힌트(Up/Down)</li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="muted">실습/미션</p>
+                  <ul>
+                    <li>숫자 맞추기 게임(1~10) 만들기</li>
+                    <li>정답이면 축하 메시지</li>
+                    <li>틀리면 힌트 제공(더 커/더 작아)</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="mini">
+                <span class="tag">결과물: 숫자 맞추기 게임</span>
+                <span class="tag">핵심: 입력/힌트</span>
+              </div>
+            </div>
+
+            <div class="session">
+              <h3>14차시 <span class="badge">GAME</span></h3>
+              <div class="cols">
+                <div>
+                  <p class="muted">배울 내용</p>
+                  <ul>
+                    <li>클릭 게임 로직(점수, 제한 시간)</li>
+                    <li>타이머 맛보기: <code>setInterval</code>, <code>clearInterval</code></li>
+                    <li>반복으로 점수 누적</li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="muted">실습/미션</p>
+                  <ul>
+                    <li>“10초 안에 최대 클릭” 게임 만들기</li>
+                    <li>시작 버튼 누르면 타이머 시작</li>
+                    <li>끝나면 점수 발표 + 다시하기</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="mini">
+                <span class="tag">결과물: 클릭 스피드 게임</span>
+                <span class="tag">핵심: 타이머/누적</span>
+              </div>
+            </div>
+
+            <div class="callout">✅ 7주차 목표: “내가 만든 규칙으로 게임이 돌아간다!”를 확실히 경험</div>
+          </div>
+        </details>
+
+        <!-- Week 8 -->
+        <details>
+          <summary>
+            <div class="wk">8주</div>
+            <div class="title">
+              <strong>나만의 프로젝트: 완성 & 발표</strong>
+              <span>15~16차시 · 기획/제작/발표</span>
+            </div>
+            <div class="arrow">▾</div>
+          </summary>
+          <div class="content">
+            <div class="session">
+              <h3>15차시 <span class="badge">PROJECT</span></h3>
+              <div class="cols">
+                <div>
+                  <p class="muted">배울 내용</p>
+                  <ul>
+                    <li>주제 정하기(퀴즈/게임/소개/랜덤 뽑기 등)</li>
+                    <li>화면 설계: 제목/설명/버튼/결과 영역</li>
+                    <li>만드는 순서: HTML → CSS → JS</li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="muted">실습/미션</p>
+                  <ul>
+                    <li>내 프로젝트 1차 완성(동작까지)</li>
+                    <li>버튼/텍스트/이미지 정리</li>
+                    <li>친구/부모님에게 보여줄 “설명 문구” 작성</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="mini">
+                <span class="tag">결과물: 개인 프로젝트 v1</span>
+                <span class="tag">핵심: 통합</span>
+              </div>
+            </div>
+
+            <div class="session">
+              <h3>16차시 <span class="badge">PRESENT</span></h3>
+              <div class="cols">
+                <div>
+                  <p class="muted">배울 내용</p>
+                  <ul>
+                    <li>버그 찾기: 오타/태그 누락/클릭 연결 확인</li>
+                    <li>사용성 개선: 버튼 이름/설명/정리</li>
+                    <li>발표 연습: “내 작품 소개 30초”</li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="muted">실습/미션</p>
+                  <ul>
+                    <li>프로젝트 완성 + 꾸미기 마무리</li>
+                    <li>시연 & 발표</li>
+                    <li>수료 미션: “다음에 더 만들고 싶은 기능” 적기</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="mini">
+                <span class="tag">결과물: 프로젝트 완성본</span>
+                <span class="tag">핵심: 발표/성취</span>
+              </div>
+            </div>
+
+            <div class="callout">✅ 8주차 목표: “방학 동안 만든 작품”을 당당하게 발표하고 마무리</div>
+          </div>
+        </details>
+      </main>
+
+      <footer>
+        © 겨울방학 코딩 특강 커리큘럼 · HTML/CSS/JS 아코디언 버전<br />
+        (원하시면 저학년/고학년 난이도 분리, 게임 종류 변경 버전도 만들어드릴게요.)
+      </footer>
+    </div>
+
+    <script>
+      // 모두 펼치기/접기
+      const detailsList = Array.from(document.querySelectorAll('#curriculum details'));
+      document.getElementById('openAll').addEventListener('click', () => {
+        detailsList.forEach((d) => (d.open = true));
+      });
+      document.getElementById('closeAll').addEventListener('click', () => {
+        detailsList.forEach((d) => (d.open = false));
+      });
+    </script>
+  </body>
+</html>
